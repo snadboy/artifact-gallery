@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Strowger switch anatomy</title>
+<meta name="claude:search" content="Interactive explainer of a Strowger step-by-step telephone exchange, drawn as an isometric machine. Follow a three-digit call from off hook through the line finder, selector and connector to the ringing phone. Dial any number, step or scrub through the call, and see the relays, pulses and shafts move. Line drawing with light and dark themes. Also: SxS switch, two-motion selector, rotary dial, telephone exchange.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="iso.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="iso">
+<link rel="stylesheet" href="../back.css"><nav class="gallery-back"><a href="../">Back to the gallery</a></nav>
+<main>
+<header>
+  <h1>How a Strowger exchange connects a call</h1>
+  <fieldset class="theme"><legend>Theme</legend>
+    <label><input type="radio" name="theme" value="system" id="theme-system" checked><span>System</span></label>
+    <label><input type="radio" name="theme" value="light" id="theme-light"><span>Light</span></label>
+    <label><input type="radio" name="theme" value="dark" id="theme-dark"><span>Dark</span></label>
+  </fieldset>
+</header>
+<p class="lead">Three switches, each a shaft that climbs and then turns, link telephone 257 to any three-digit number. No computer decides anything. The caller’s own dial moves the shafts.</p>
+
+<figure class="iso-plate" id="plate">
+  <div class="iso-stage" id="stage"></div>
+  <figcaption><span class="key live">Talking path</span><span class="key ring">Ringing current</span><span class="key busy">Busy contact</span><span class="key on">Relay or magnet pulled in</span></figcaption>
+</figure>
+
+<section class="transport" aria-label="Playback">
+  <button type="button" id="prev" class="plain">Back</button>
+  <button type="button" id="play">Pause</button>
+  <button type="button" id="next" class="plain">Next step</button>
+  <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Position in the call">
+</section>
+
+<section class="now">
+  <ol id="steps" aria-label="Steps of the call"></ol>
+  <div class="tell">
+    <h2 id="title"></h2>
+    <p id="text"></p>
+    <p class="hear" id="hear"></p>
+    <div id="traces" role="img" aria-label="Timing of the current step"></div>
+    <p class="note" id="trace-note"></p>
+  </div>
+  <div class="dialer">
+    <svg id="dial" viewBox="-110 -110 220 220" role="group" aria-label="Telephone dial"></svg>
+    <p class="note">Click three digits to place a new call.</p>
+  </div>
+</section>
+
+<section class="inside" aria-labelledby="inside-title">
+  <h2 id="inside-title">Inside the connector: busy or free, ring, answer</h2>
+  <p>The last switch makes three decisions with a few relay contacts. These circuits follow the same call as the machine above.</p>
+  <div class="jumps" id="jumps"></div>
+  <div class="circuits">
+    <div><h3>Busy test, on the sleeve wire</h3><svg id="sleeve" viewBox="0 0 400 270" role="img" aria-label="Circuit of the busy test: relay E joins the sleeve wiper first to relay G, then to relay K."></svg><p id="sleeve-text"></p></div>
+    <div><h3>Ringing and answer, on the talking pair</h3><div class="wide" tabindex="0" role="region" aria-label="Ringing circuit, scrolls sideways"><svg id="pair" viewBox="0 0 600 330" role="img" aria-label="Circuit of ringing: the generator feeds the called line through the winding and resting contacts of ring-trip relay F and through relay K. When F operates, the line moves to battery through relay D."></svg></div><p id="pair-text"></p></div>
+  </div>
+</section>
+
+<section class="panel" aria-label="Set up the call">
+  <label for="number"><span>Number to dial</span><input type="text" id="number" inputmode="numeric" pattern="[0-9]{3}" maxlength="3" value="438" autocomplete="off"></label>
+  <label for="condition"><span>What the call meets</span><select id="condition"><option value="idle">The line is free</option><option value="busy">The line is busy</option><option value="trunks">All ten trunks are busy</option></select></label>
+  <label for="answer"><span>Answered</span><select id="answer"><option value="ring">During a ring</option><option value="gap">In the silence between rings</option></select></label>
+  <label for="pace"><span>Speed</span><select id="pace"><option value="slow">Slowed down</option><option value="real">Real speed</option></select></label>
+  <label class="check" for="follow"><input type="checkbox" id="follow"><span>Zoom to the action</span></label>
+  <label class="check" for="sound"><input type="checkbox" id="sound"><span>Sound</span></label>
+</section>
+
+<section class="why">
+  <h2>One mechanism, three jobs</h2>
+  <p>All three switches are the same two-motion machine: up to one of ten levels, then round to one of ten contacts. What differs is who drives each motion.</p>
+  <div class="trio">
+    <div><h3>Line finder</h3><p>Many lines in, one path out.</p><dl><dt>Up</dt><dd>By itself, until it meets the level marked by the calling line</dd><dt>Round</dt><dd>By itself, until it touches the calling line</dd></dl></div>
+    <div><h3>Selector</h3><p>One path in, ten groups out.</p><dl><dt>Up</dt><dd>By the first digit, one level per pulse</dd><dt>Round</dt><dd>By itself, until it finds a free trunk</dd></dl></div>
+    <div><h3>Connector</h3><p>One path in, 100 lines out.</p><dl><dt>Up</dt><dd>By the second digit</dd><dt>Round</dt><dd>By the third digit</dd></dl></div>
+  </div>
+  <div class="two"><div><h2>How the switch tells a pulse from a hang-up</h2>
+  <p>A dial pulse and a hang-up are the same event: the loop opens. The difference is time. Relay A follows every break. Relay B is built to let go slowly, so it rides through a 60 millisecond break and releases only when the caller has really gone. Relay C uses the same trick to spot the gap between digits: when pulses stop for about a fifth of a second it lets go, and the switch moves on.</p>
+  </div><div><h2>The third wire</h2>
+  <p>Each line has two wires for speech, tip and ring, and inside the exchange a third called the sleeve. Ground on the sleeve means “in use”. It makes a selector skip a trunk and a connector return busy tone, and it holds every earlier switch in place. When the connector removes that ground, the whole chain falls back.</p>
+  </div></div>
+  <h2>What is simplified</h2>
+  <ul>
+    <li>A real exchange has many of each switch. Only the ones this call uses are drawn, and the connector stands for whichever hundred you dial.</li>
+    <li>Each contact drawn is really a set for tip, ring and sleeve, on separate banks. Line finders were usually 200-point switches.</li>
+    <li>Relay letters follow Bell System circuits. Other makers used different letters, and the selector’s relay D, which plays no part in an ordinary call, is left out.</li>
+    <li>Pulse timing and the ringing rhythm are real. Slowed down, dialing runs at a quarter speed and the busy test, first ringing cycles and answer at a tenth. How fast relays G, K, F and D pull in is illustrative. The speed of the self-driven hunting is illustrative, and so are the tones.</li>
+    <li>Real numbering often kept 0 for the operator and left 1 unused. Here every first digit is a group of 100 lines.</li>
+  </ul>
+  <p class="note">Sources: Douglas Kerr on the <a href="https://sherwoodphoto.com/strowger/SXS-WE/SXS_Line_finder-i05.pdf">line finder</a> and the <a href="http://dougkerr.net/Pumpkin/articles/SXS_Connector.pdf">connector</a>, a Bell System <a href="https://dokumen.pub/the-step-by-step-dial-telephone-system-telephone-system-training-course-central-office-equipment.html">step-by-step training course</a>, <a href="https://sherwoodphoto.com/strowger/SXS-WE/SXS-SK1052-i02%2055242%20D-A%20toll%20selector%20HOW%20IT%20WORKS%20for%20trunk%20hunting.pdf">selector sequence sheets</a> and <a href="https://en.wikipedia.org/wiki/Strowger_switch">Wikipedia</a>. Drawn with the <a href="https://github.com/wheresryan22/anatomy">Anatomy</a> kit.</p>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

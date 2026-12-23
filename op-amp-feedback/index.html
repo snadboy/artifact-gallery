@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Op-amp negative feedback</title>
+<meta name="claude:search" content="Interactive explainer of an op-amp with negative feedback, drawn as an isometric machine. A hinged beam stands for the feedback divider and a motor-driven tower for the op-amp output. Move the input, change the gain or cut the feedback and watch the loop respond. Line drawing with light and dark themes. Also: non-inverting amplifier, virtual short, closed-loop gain.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="iso.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="iso">
+<link rel="stylesheet" href="../back.css"><nav class="gallery-back"><a href="../">Back to the gallery</a></nav>
+<main>
+<header>
+  <h1>An op-amp chases its input until the two match</h1>
+  <fieldset class="theme"><legend>Theme</legend>
+    <label><input type="radio" name="theme" value="system" id="theme-system" checked><span>System</span></label>
+    <label><input type="radio" name="theme" value="light" id="theme-light"><span>Light</span></label>
+    <label><input type="radio" name="theme" value="dark" id="theme-dark"><span>Dark</span></label>
+  </fieldset>
+</header>
+<p class="lead">In this machine, height is voltage. You set the blue pointer. The box is the op-amp: it compares the pointer with the blade on the beam and drives the tower until the two are level. The far end of the beam has to travel further than the blade does, and that extra travel is the gain.</p>
+
+<figure class="iso-plate" id="plate">
+  <div class="iso-plate-corners" aria-hidden="true">
+    <span class="iso-plate-corner" data-corner="fig">Fig 1</span>
+    <span class="iso-plate-corner" data-corner="title">Servo beam</span>
+    <span class="iso-plate-corner" data-corner="hint">Drag the blue pointer</span>
+    <span class="iso-plate-corner" data-corner="readout" data-readout></span>
+  </div>
+  <div class="iso-stage" id="stage"></div>
+</figure>
+
+<section class="panel" aria-label="Controls">
+  <label for="vin"><span>Input V+</span><output id="vin-out" for="vin"></output><input type="range" id="vin" min="0" max="5" step="0.05" value="2"></label>
+  <label for="gain"><span>Gain, set by where the blade sits</span><output id="gain-out" for="gain"></output><input type="range" id="gain" min="2" max="5" step="0.05" value="3"></label>
+  <button type="button" id="cut" aria-pressed="false">Cut the feedback</button>
+</section>
+<p class="state" id="state" role="status"></p>
+
+<section class="pair">
+  <div>
+    <h2>The same thing as a circuit</h2>
+    <svg id="circuit" viewBox="0 0 420 250" role="img" aria-label="Non-inverting amplifier: the input drives the plus input, and resistors Rf and Rg feed a share of the output back to the minus input.">
+      <g class="wire">
+        <path d="M60 80H160M160 140H120V200H190M250 200H330V110M280 110H370M120 200V206"/>
+        <path id="link" d="M190 200H250"/>
+        <path d="M160 50V170L280 110Z"/>
+        <path class="res" d="M190 200l5-8 10 16 10-16 10 16 10-16 10 16 5-8" id="rf-shape"/>
+        <path class="res" d="M120 206l-7 3 14 6-14 6 14 6-14 6 7 3V238M108 238h24M112 242h16M116 246h8"/>
+      </g>
+      <g class="node"><circle cx="60" cy="80" r="3"/><circle cx="370" cy="110" r="3"/><circle cx="120" cy="200" r="3"/><circle cx="330" cy="110" r="3"/></g>
+      <text x="169" y="85">+</text><text x="169" y="145">−</text>
+      <text x="60" y="66" text-anchor="middle">V+</text><text class="num" x="60" y="102" text-anchor="middle" id="c-vin"></text>
+      <text x="366" y="96" text-anchor="middle">Vout</text><text class="num" x="372" y="132" text-anchor="middle" id="c-vout"></text>
+      <text x="104" y="160" text-anchor="end">V−</text><text class="num" x="104" y="178" text-anchor="end" id="c-vneg"></text>
+      <text class="num" x="220" y="184" text-anchor="middle" id="c-rf"></text>
+      <text class="num" x="140" y="228" id="c-rg"></text>
+    </svg>
+  </div>
+  <div>
+    <h2>Which part is which</h2>
+    <p class="note">Point at a row to light up its part.</p>
+    <table>
+      <tbody>
+        <tr data-lights="input" tabindex="0"><th scope="row">Blue pointer</th><td>The input voltage, V+</td></tr>
+        <tr data-lights="tap" tabindex="0"><th scope="row">Blade on the beam</th><td>The feedback voltage, V−</td></tr>
+        <tr data-lights="amp" tabindex="0"><th scope="row">Box and dial</th><td>The op-amp. The dial shows V+ minus V−</td></tr>
+        <tr data-lights="carriage" tabindex="0"><th scope="row">Carriage on the tower</th><td>The output voltage, on a 0 to 10 V scale</td></tr>
+        <tr data-lights="beam" tabindex="0"><th scope="row">Beam</th><td>The divider. Hinge to blade is Rg, blade to tower is Rf</td></tr>
+        <tr data-lights="ground" tabindex="0"><th scope="row">Hinge</th><td>Ground, 0 V</td></tr>
+        <tr data-lights="lamp" tabindex="0"><th scope="row">Lamp</th><td>Lit when the output is stuck at a supply rail</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="why">
+  <h2>Why it settles</h2>
+  <ol>
+    <li><b>The op-amp only sees the difference.</b> It multiplies V+ minus V− by about 100,000, so on its own any small gap sends the output to a supply rail. Cut the feedback to see that.</li>
+    <li><b>Feedback turns that into a correction.</b> If V− is low, the output rises and lifts V− with it. If V− is high, the output falls. Either way the gap shrinks.</li>
+    <li><b>It stops when the gap is nearly zero.</b> With this op-amp, 0.1 mV is enough to hold the output at 10 V. That is why V+ and V− are treated as equal, the “virtual short”.</li>
+    <li><b>So the resistors set the gain, not the op-amp.</b> V− is Vout × Rg / (Rg + Rf). Making that equal V+ gives <span class="eq">Vout = V+ × (1 + Rf / Rg)</span>.</li>
+  </ol>
+  <h2>Two limits to try</h2>
+  <p>Set the input to 4 V and the gain to 4. The output would need 16 V, the supply stops it at 10 V, and the blade never reaches the pointer. The loop has lost control.</p>
+  <p>Then compare a small input step at gain 2 and at gain 5. The higher gain settles more slowly, because less of the output is fed back to close the gap.</p>
+  <p class="note">The model is a single-pole op-amp with an open-loop gain of 100,000, a 1 MHz gain-bandwidth product and an output that can reach 0 V and 10 V. It leaves out slew rate, offset and noise. One second here is one microsecond in the circuit. Drawn with the <a href="https://github.com/wheresryan22/anatomy">Anatomy</a> kit.</p>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

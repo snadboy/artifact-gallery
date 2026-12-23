@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Corn combine anatomy</title>
+<meta name="claude:search" content="Interactive explainer of how a combine harvester picks and shells corn, drawn as a cutaway isometric machine. Follow one ear from the standing stalk through the corn head, rotor and sieves to the grain tank, in slow motion. Step, scrub, and try the deck plate gap, concave, rotor and fan settings. Light and dark themes. Also: corn harvester, corn head, threshing rotor, maize harvest.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="iso.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="iso">
+<link rel="stylesheet" href="../back.css"><nav class="gallery-back"><a href="../">Back to the gallery</a></nav>
+<main>
+<header>
+  <h1>How a combine turns a cornfield into kernels</h1>
+  <fieldset class="theme"><legend>Theme</legend>
+    <label><input type="radio" name="theme" value="system" id="theme-system" checked><span>System</span></label>
+    <label><input type="radio" name="theme" value="light" id="theme-light"><span>Light</span></label>
+    <label><input type="radio" name="theme" value="dark" id="theme-dark"><span>Dark</span></label>
+  </fieldset>
+</header>
+<p class="lead">Follow one ear, drawn brighter than the rest. It is pulled off its stalk in a fraction of a second, stripped and shelled inside a spinning rotor, and in the grain tank about ten seconds later.</p>
+
+<figure class="iso-plate" id="plate">
+  <div class="iso-stage" id="stage"></div>
+  <svg id="names" aria-hidden="true"></svg>
+  <p class="clock" id="clock"></p>
+</figure>
+
+<section class="transport" aria-label="Playback">
+  <button type="button" id="prev" class="plain">Back</button>
+  <button type="button" id="play">Pause</button>
+  <button type="button" id="next" class="plain">Next step</button>
+  <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Position in the ear's trip">
+  <label class="check" for="follow"><input type="checkbox" id="follow" checked><span>Zoom to the action</span></label>
+</section>
+
+<section class="now">
+  <ol id="steps" aria-label="Steps"></ol>
+  <div class="tell">
+    <h2 id="title"></h2>
+    <p id="text"></p>
+  </div>
+  <div class="closeup">
+    <h3>The ear right now</h3>
+    <div id="closeup"></div>
+    <dl><dt>Husk</dt><dd><meter id="husk-m" min="0" max="1" value="1"></meter><span id="husk-v"></span></dd><dt>Kernels</dt><dd><meter id="kern-m" min="0" max="1" value="1"></meter><span id="kern-v"></span></dd></dl>
+  </div>
+</section>
+
+<section class="try" aria-labelledby="try-title">
+  <h2 id="try-title">Three gaps and a breeze do the sorting</h2>
+  <p>Nothing in the machine recognizes an ear, a husk or a kernel. Each stage relies on size or weight. Move the sliders to see what goes wrong when a setting is off.</p>
+  <div class="cards">
+    <article>
+      <h3>Stalk from ear</h3>
+      <p class="view">Seen from the front, looking along the row</p>
+      <svg id="s-snap" viewBox="0 0 400 330" role="img" aria-label="Two stalk rolls pull a stalk down between two deck plates while the ear is too wide to follow."></svg>
+      <label for="deck">Gap between the deck plates <output id="deck-v"></output></label>
+      <input type="range" id="deck" min="0.75" max="2" step="0.05" value="1.25">
+      <p class="verdict" id="deck-t" aria-live="polite"></p>
+    </article>
+    <article>
+      <h3>Husk and kernels from cob</h3>
+      <p class="view">Slice across the rotor, with ears seen end-on</p>
+      <svg id="s-thresh" viewBox="0 0 400 330" role="img" aria-label="Ears roll between the rotor and the concave grate. Husk tears off, kernels fall through the grate and the cob rolls on."></svg>
+      <label for="conc">Concave clearance <output id="conc-v"></output></label>
+      <input type="range" id="conc" min="0.8" max="2" step="0.05" value="1.25">
+      <label for="rotor">Rotor speed <output id="rotor-v"></output></label>
+      <input type="range" id="rotor" min="200" max="700" step="25" value="425">
+      <p class="verdict" id="conc-t" aria-live="polite"></p>
+    </article>
+    <article>
+      <h3>Kernels from chaff</h3>
+      <p class="view">Side view of the sieves</p>
+      <svg id="s-clean" viewBox="0 0 400 330" role="img" aria-label="Kernels drop through two sieves while air from a fan carries husk out of the back."></svg>
+      <label for="fan">Fan speed <output id="fan-v"></output></label>
+      <input type="range" id="fan" min="700" max="1600" step="50" value="1150">
+      <p class="verdict" id="fan-t" aria-live="polite"></p>
+    </article>
+  </div>
+</section>
+
+<section class="notes">
+  <div>
+    <h2>Where the husk really comes off</h2>
+    <p>The corn head does not husk the ear. Some husk stays behind when the ear snaps off, but most rides into the rotor with it. There the husk is torn away first and the kernels are rubbed off after it, in one continuous pass.</p>
+    <p>A corn picker, the older machine that keeps the ear whole, does husk separately. It passes ears over pairs of rollers that grip the husk and pull it off.</p>
+  </div>
+  <div>
+    <h2>What is simplified</h2>
+    <ul>
+      <li>The near side is cut away: covers, front and rear wheels, and the last snout. Real heads usually have 6 to 16 or more rows. Three are drawn.</li>
+      <li>Plants are 6 inches apart in 30-inch rows, passing at 4 mph. How fast the rolls, augers and elevator move the crop is estimated, and shafts are slowed further where they would flicker.</li>
+      <li>Only a sample of the kernels is drawn. Each ear has several hundred.</li>
+      <li>This is a single-rotor combine. Others use two rotors, or a crosswise cylinder with straw walkers. The rubbing action is the same.</li>
+      <li>Good settings depend on the machine and the crop. The slider limits are for this example stalk and ear.</li>
+    </ul>
+  </div>
+  <p class="note">Sources: Iowa State Extension on <a href="https://crops.extension.iastate.edu/files/inline-files/AE3112.pdf">combine settings</a> (deck plates, concave), Ohio State on <a href="https://agcrops.osu.edu/newsletter/corn-newsletter/2021-33/minimizing-corn-harvest-losses-combine">harvest losses</a> (roll speed, clearance over cob), Penn State on <a href="https://extension.psu.edu/combine-adjustments-to-minimize-corn-harvest-losses">adjustments</a> (butt shelling, fan), Wisconsin on <a href="https://corn.agronomy.wisc.edu/Management/L036.aspx">kernel damage and rotor speed</a>, John Deere’s <a href="https://www.deere.com/assets/pdfs/common/qrg/ready-harvest-all-corn-crops.pdf">corn settings</a> (rotor and fan speeds), a <a href="https://patents.google.com/patent/US8171708">deck plate patent</a> (row unit, husk), and <a href="https://thefarmerslife.com/farmers-harvest-corn/">The Farmer’s Life</a> (ten seconds to the tank). Drawn with the <a href="https://github.com/wheresryan22/anatomy">Anatomy</a> kit.</p>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

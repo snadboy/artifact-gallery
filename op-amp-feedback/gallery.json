@@ -1,0 +1,8 @@
+{
+  "title": "An op-amp chases its input until the two match",
+  "summary": "A hinged beam stands in for the feedback divider. Move the input, change the gain, or cut the feedback and watch the loop let go.",
+  "topics": [
+    "Electronics"
+  ],
+  "added": "2026-12-22"
+}

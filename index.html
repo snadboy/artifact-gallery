@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Artifact gallery</title>
+<meta name="claude:search" content="Front page of a gallery of interactive explainers. Each entry shows a large picture of the machine, a one-line description and a link to open it. The newest entry comes first. Light, dark and system themes. Also: portfolio, index page, catalog.">
+<meta name="description" content="Interactive explainers you can play, pause and take apart.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="gallery.css">
+<script src="gallery.js"></script>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Artifact gallery</h1>
+    <p>Interactive explainers. Open one to run it, slow it down and change its settings.</p>
+  </div>
+  <fieldset><legend>Theme</legend>
+    <label><input type="radio" name="theme" value="system" id="theme-system" checked><span>System</span></label>
+    <label><input type="radio" name="theme" value="light" id="theme-light"><span>Light</span></label>
+    <label><input type="radio" name="theme" value="dark" id="theme-dark"><span>Dark</span></label>
+  </fieldset>
+</header>
+<main>
+<!-- cards:start (written by tools/gallery.py) -->
+<article><img class="on-light" src="corn-combine/thumb-light.webp" alt="" loading="lazy"><img class="on-dark" src="corn-combine/thumb-dark.webp" alt="" loading="lazy"><div class="about"><h2><a href="corn-combine/">How a combine turns a cornfield into kernels</a></h2><p>Follow one ear from the stalk to the grain tank, then try the gaps and fan speed that decide what gets lost.</p><p class="meta">Farming · Added December 23, 2026</p></div></article>
+<article><img class="on-light" src="op-amp-feedback/thumb-light.webp" alt="" loading="lazy"><img class="on-dark" src="op-amp-feedback/thumb-dark.webp" alt="" loading="lazy"><div class="about"><h2><a href="op-amp-feedback/">An op-amp chases its input until the two match</a></h2><p>A hinged beam stands in for the feedback divider. Move the input, change the gain, or cut the feedback and watch the loop let go.</p><p class="meta">Electronics · Added December 22, 2026</p></div></article>
+<article><img class="on-light" src="strowger-switch/thumb-light.webp" alt="" loading="lazy"><img class="on-dark" src="strowger-switch/thumb-dark.webp" alt="" loading="lazy"><div class="about"><h2><a href="strowger-switch/">How a Strowger exchange connects a call</a></h2><p>Dial a three-digit number and watch three switches climb and turn until the other phone rings.</p><p class="meta">Telephones · Added December 22, 2026</p></div></article>
+<!-- cards:end -->
+</main>
+</body>
+</html>
